@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CogniStream | Developer Analytics</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>CogniStream</h2>
+
+            <nav>
+                <a class="active" href="#overview">Dashboard</a>
+                <a href="#metrics">Analytics</a>
+                <a href="#activity">Activity</a>
+            </nav>
+
+            <p class="sidebar-footer">Developer Analytics</p>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Developer Dashboard</h1>
+                    <p>Monitor your productivity and coding activity.</p>
+                </div>
+
+                <button id="refresh-btn">Refresh Data</button>
+            </header>
+
+            <section id="overview" class="welcome">
+                <h2>Welcome to CogniStream 👋</h2>
+                <p>Your developer productivity overview.</p>
+                <p id="status">Connecting to backend...</p>
+            </section>
+
+            <section id="metrics" class="metrics-grid">
+
+                <div class="metric-card">
+                    <span>Total Commits</span>
+                    <h2 id="total-commits">--</h2>
+                    <p>Repository contributions</p>
+                </div>
+
+                <div class="metric-card">
+                    <span>Coding Hours</span>
+                    <h2 id="coding-hours">--</h2>
+                    <p>Total coding duration</p>
+                </div>
+
+                <div class="metric-card">
+                    <span>Meetings</span>
+                    <h2 id="meeting-count">--</h2>
+                    <p>Recorded meetings</p>
+                </div>
+
+                <div class="metric-card">
+                    <span>Interruptions</span>
+                    <h2 id="interruptions">--</h2>
+                    <p>Recorded messages</p>
+                </div>
+
+            </section>
+
+            <section id="activity" class="activity-card">
+                <h2>Activity Summary</h2>
+
+                <div class="activity-row">
+                    <span>Total Events</span>
+                    <strong id="total-events">--</strong>
+                </div>
+
+                <div class="activity-row">
+                    <span>Total Activity Minutes</span>
+                    <strong id="activity-minutes">--</strong>
+                </div>
+
+                <div class="activity-row">
+                    <span>Data Source</span>
+                    <strong>FastAPI + JSON</strong>
+                </div>
+            </section>
+
+<!-- Developer Activity Tracking -->
+
+<!-- Step 10 - Activity History -->
+
+<section class="history-card" id="history">
+
+    <h2>Developer Activity History</h2>
+
+    <p>View and filter your recorded activities.</p>
+
+    <div class="history-filter">
+
+        <label for="history-date">Select Date:</label>
+
+        <input
+            type="date"
+            id="history-date"
+        >
+
+        <button id="filter-history">
+            Filter
+        </button>
+
+        <button id="clear-filter">
+            Show All
+        </button>
+
+    </div>
+
+    <div class="history-summary">
+        <div>
+            <span>Total Records</span>
+            <h3 id="history-total">0</h3>
+        </div>
+
+        <div>
+            <span>Total Minutes</span>
+            <h3 id="history-minutes">0</h3>
+        </div>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Event ID</th>
+                    <th>Activity</th>
+                    <th>Application</th>
+                    <th>Duration</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+
+            <tbody id="history-table-body">
+                <tr>
+                    <td colspan="5">Loading activities...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <p id="history-status"></p>
+
+</section>
+
+
+<section class="tracking-card" id="tracking">
+
+    <h2>Record Developer Activity</h2>
+
+    <p>Add your coding, meeting or break activity.</p>
+
+    <form id="activity-form">
+
+        <label for="event-type">Activity Type</label>
+
+        <select id="event-type" required>
+            <option value="coding">Coding</option>
+            <option value="meeting">Meeting</option>
+            <option value="break">Break</option>
+        </select>
+
+        <label for="application">Application</label>
+
+        <input
+            type="text"
+            id="application"
+            value="VS Code"
+            maxlength="100"
+            required
+        >
+
+        <label for="duration">Duration (Minutes)</label>
+
+        <input
+            type="number"
+            id="duration"
+            min="1"
+            max="1440"
+            placeholder="Enter duration"
+            required
+        >
+
+        <button type="submit">Save Activity</button>
+
+    </form>
+
+    <p id="tracking-status"></p>
+
+</section>
+
+            <section class="charts-grid">
+
+    <div class="chart-card">
+        <h2>Activity Duration</h2>
+        <div id="activity-chart"></div>
+    </div>
+
+    <div class="chart-card">
+        <h2>Message Distribution</h2>
+        <div id="message-chart"></div>
+    </div>
+
+</section>
+
+<section class="insights-card">
+    <h2>Developer Focus Analysis</h2>
+
+    <div class="focus-score">
+        <span>Focus Score</span>
+        <h2 id="focus-score">--</h2>
+    </div>
+
+    <div class="load-status">
+        Cognitive Load:
+        <strong id="cognitive-load">--</strong>
+    </div>
+
+    <p id="developer-insight">
+        Waiting for analytics...
+    </p>
+</section>
+
+            <footer>
+                CogniStream © 2026 | Developer Flow-State Analytics
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
+
+
+<!-- Step 11 - Weekly Productivity Report -->
+
+<section class="weekly-card" id="weekly-report">
+
+    <h2>Weekly Productivity Report</h2>
+
+    <p id="weekly-period">Loading weekly report...</p>
+
+    <div class="weekly-grid">
+
+        <div class="weekly-metric">
+            <span>Coding Hours</span>
+            <h3 id="weekly-coding">--</h3>
+        </div>
+
+        <div class="weekly-metric">
+            <span>Meetings</span>
+            <h3 id="weekly-meetings">--</h3>
+        </div>
+
+        <div class="weekly-metric">
+            <span>Break Minutes</span>
+            <h3 id="weekly-breaks">--</h3>
+        </div>
+
+        <div class="weekly-metric">
+            <span>Total Commits</span>
+            <h3 id="weekly-commits">--</h3>
+        </div>
+
+        <div class="weekly-metric">
+            <span>Interruptions</span>
+            <h3 id="weekly-interruptions">--</h3>
+        </div>
+
+        <div class="weekly-metric">
+            <span>Total Events</span>
+            <h3 id="weekly-events">--</h3>
+        </div>
+
+    </div>
+
+    <h3 class="weekly-chart-title">Daily Coding Activity</h3>
+
+    <div id="weekly-chart"></div>
+
+    <p id="weekly-status"></p>
+
+</section>
+
+<section class="export-card">
+    <h2>Export Productivity Reports</h2>
+
+    <p>Download your CogniStream activity report.</p>
+
+    <div class="export-buttons">
+        <button onclick="downloadCSV()">
+            Download CSV
+        </button>
+
+        <button onclick="downloadPDF()">
+            Download PDF
+        </button>
+
+        <button id="refresh-dashboard" onclick="refreshDashboard()">
+    Refresh Dashboard
+</button>
+    </div>
+</section>
