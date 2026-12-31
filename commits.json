@@ -1,0 +1,27 @@
+
+[
+  {
+    "commit_id": "C001",
+    "developer": "Developer A",
+    "repository": "CogniStream",
+    "message": "Initial project setup",
+    "timestamp": "2026-12-30T09:30:00",
+    "files_changed": 5
+  },
+  {
+    "commit_id": "C002",
+    "developer": "Developer A",
+    "repository": "CogniStream",
+    "message": "Created FastAPI backend",
+    "timestamp": "2026-12-30T10:15:00",
+    "files_changed": 3
+  },
+  {
+    "commit_id": "C003",
+    "developer": "Developer A",
+    "repository": "CogniStream",
+    "message": "Added JSON data storage",
+    "timestamp": "2026-12-30T12:00:00",
+    "files_changed": 4
+  }
+]
