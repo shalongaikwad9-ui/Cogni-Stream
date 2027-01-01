@@ -5,7 +5,3 @@ polars
 plotly
 pydantic
 reportlab
-python-multipart
-httpx
-python-dotenv
-pytest
